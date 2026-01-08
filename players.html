@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manchester United - หน้าแรก</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- ไฟล์ CSS ของคุณ (ต้องอยู่หลัง Bootstrap CSS เพื่อให้ override ได้) -->
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- ไฟล์ CSS ของคุณ -->
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            /* สีของแมนเชสเตอร์ ยูไนเต็ด */
+            --manu-red: #DA020E;
+            --manu-dark-red: #8B0000;
+            --manu-yellow: #FBE122;
+            --manu-black: #000000;
+            --manu-white: #ffffff;
+            --manu-gray: #F5F5F5;
+            
+            /* ตัวแปรอื่นๆ */
+            --primary-color: var(--manu-red);
+            --secondary-color: var(--manu-yellow);
+            --dark-color: var(--manu-black);
+            --light-color: var(--manu-gray);
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--manu-white);
+            color: var(--dark-color);
+            padding-top: 76px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--manu-dark-red);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--manu-red);
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* --- Header & Navigation --- */
+        .navbar {
+            background-color: var(--manu-dark-red) !important;
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .navbar .container-fluid {
+            padding-left: 2rem;
+            padding-right: 2rem;
+            max-width: 100%;
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover img {
+            transform: scale(1.05);
+        }
+
+        .navbar .nav-link {
+            color: var(--manu-white) !important;
+            font-weight: 600;
+            font-family: var(--font-family);
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .nav-link:hover {
+            background-color: var(--manu-red) !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar .nav-link.active {
+            background-color: var(--manu-red) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--manu-white) !important;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* --- Player Section --- */
+        .player-section {
+            padding: 4rem 0;
+            background-color: #f8f9fa;
+        }
+        
+        .position-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--manu-dark-red);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .position-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--manu-red);
+        }
+
+        /* --- Simplified Player Card Styles --- */
+        .player-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .player-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .player-image-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .player-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .player-card:hover .player-image {
+            transform: scale(1.05);
+        }
+
+        .player-number {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--manu-red);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .player-info {
+            padding: 1.2rem;
+            text-align: center;
+            background: white;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .player-name {
+            color: var(--manu-dark-red);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* --- Player Modal Styles --- */
+        .player-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .player-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .player-modal.closing {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: white;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .player-modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #333;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .close-modal:hover {
+            background-color: #f5f5f5;
+            color: var(--manu-red);
+        }
+
+        .modal-body {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .player-detail-image {
+            flex: 1 1 300px;
+            padding: 10px;
+        }
+
+        .player-detail-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .player-detail-info {
+            flex: 1 1 300px;
+            padding: 10px 20px;
+        }
+
+        .player-detail-info h2 {
+            color: var(--manu-dark-red);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .player-detail-number {
+            display: inline-block;
+            background: var(--manu-red);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .player-detail-nationality {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .player-detail-stats, .player-detail-bio {
+            margin-top: 20px;
+        }
+
+        .player-detail-stats h3, .player-detail-bio h3 {
+            color: var(--manu-dark-red);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--manu-red);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .bio-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .bio-item:last-child {
+            border-bottom: none;
+        }
+
+        .bio-label {
+            font-weight: 600;
+            color: #666;
+            width: 40%;
+        }
+
+        /* --- Scroll to Top Button --- */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--manu-red);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--manu-dark-red);
+            transform: translateY(-5px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--manu-dark-red);
+            color: var(--manu-white);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .navbar .navbar-nav {
+                text-align: center;
+                padding-top: 1rem;
+            }
+            .navbar .nav-item {
+                margin: 0.5rem 0;
+            }
+            
+            .navbar .container-fluid {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            section { padding: 2rem 0; }
+            
+            .modal-content {
+                width: 95%;
+                max-height: 95vh;
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            
+            .bio-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .bio-label {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="Manchester United Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">หน้าแรก</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="history.html">ประวัติ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="players.html">ผู้เล่น</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="honours.html">เกียรติประวัติ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Corner.html">โค้ช</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Goalkeepers Section -->
+    <section class="player-section">
+        <div class="container">
+            <h2 class="position-title">ผู้รักษาประตู</h2>
+            <div class="row">
+                <!-- André Onana -->
+                <div class="col-lg-6 col-md-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">24</div>
+                        <div class="player-image-container">
+                            <img src="onana.jpg" alt="André Onana" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">อองเดร โอนานา</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Altay Bayındır -->
+                <div class="col-lg-6 col-md-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">1</div>
+                        <div class="player-image-container">
+                            <img src="bayindir.jpg" alt="Altay Bayındır" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">อัลทัย บายินดีร์</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Defenders Section -->
+    <section class="player-section" style="background-color: white;">
+        <div class="container">
+            <h2 class="position-title">กองหลัง</h2>
+            <div class="row">
+                <!-- Diogo Dalot -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">20</div>
+                        <div class="player-image-container">
+                            <img src="dalot.jpg" alt="Diogo Dalot" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">ดิโอโก ดาล็อต</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Aaron Wan-Bissaka -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">29</div>
+                        <div class="player-image-container">
+                            <img src="wan-bissaka.jpg" alt="Aaron Wan-Bissaka" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">แอรอน วัน-บิซากา</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Victor Lindelöf -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">2</div>
+                        <div class="player-image-container">
+                            <img src="lindelof.jpg" alt="Victor Lindelöf" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">วิกเตอร์ ลินเดอเลิฟ</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Harry Maguire -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">5</div>
+                        <div class="player-image-container">
+                            <img src="maguire.jpg" alt="Harry Maguire" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">แฮร์รี แม็กไกวร์</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lisandro Martínez -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">6</div>
+                        <div class="player-image-container">
+                            <img src="martinez.jpg" alt="Lisandro Martínez" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">ลิสันโด มาร์ติเนซ</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Raphaël Varane -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">19</div>
+                        <div class="player-image-container">
+                            <img src="varane.jpg" alt="Raphaël Varane" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">ราฟาแอล วาราน</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Luke Shaw -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">23</div>
+                        <div class="player-image-container">
+                            <img src="shaw.jpg" alt="Luke Shaw" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">ลุค ชอว์</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Midfielders Section -->
+    <section class="player-section">
+        <div class="container">
+            <h2 class="position-title">กองกลาง</h2>
+            <div class="row">
+                <!-- Casemiro -->
+                <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">18</div>
+                        <div class="player-image-container">
+                            <img src="casemiro.jpg" alt="Casemiro" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">กาเซมีโร</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kobbie Mainoo -->
+                <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">37</div>
+                        <div class="player-image-container">
+                            <img src="mainoo.jpg" alt="Kobbie Mainoo" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">โคบี ไมนู</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mason Mount -->
+                <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">7</div>
+                        <div class="player-image-container">
+                            <img src="mount.jpg" alt="Mason Mount" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">เมสัน เมานต์</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bruno Fernandes -->
+                <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">8</div>
+                        <div class="player-image-container">
+                            <img src="bruno.jpg" alt="Bruno Fernandes" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">บรูนู แฟร์นันด์ส</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scott McTominay -->
+                <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">39</div>
+                        <div class="player-image-container">
+                            <img src="mctominay.jpg" alt="Scott McTominay" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">สก็อตต์ แม็คโทมิเนย์</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sofyan Amrabat -->
+                <div class="col-lg-4 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">4</div>
+                        <div class="player-image-container">
+                            <img src="amrabat.jpg" alt="Sofyan Amrabat" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">โซฟียัน อัมราบัต</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forwards Section -->
+    <section class="player-section" style="background-color: white;">
+        <div class="container">
+            <h2 class="position-title">กองหน้า</h2>
+            <div class="row">
+                <!-- Alejandro Garnacho -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">17</div>
+                        <div class="player-image-container">
+                            <img src="garnacho.jpg" alt="Alejandro Garnacho" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">อาเลฆานโด การ์นาโช</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Marcus Rashford -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">10</div>
+                        <div class="player-image-container">
+                            <img src="เเรสฟอส.jpg" alt="Marcus Rashford" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">มาร์คัส แรชฟอร์ด</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rasmus Højlund -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">11</div>
+                        <div class="player-image-container">
+                            <img src="hojlund.jpg" alt="Rasmus Højlund" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">รัสมุส ฮอยลุนด์</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Antony -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="player-card">
+                        <div class="player-number">21</div>
+                        <div class="player-image-container">
+                            <img src="antony.jpg" alt="Antony" class="player-image">
+                        </div>
+                        <div class="player-info">
+                            <h3 class="player-name">อันโตนี</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Manchester United Fan Page. All rights reserved.</p>
+            <p>This is an unofficial fan site.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Smooth Scrolling for Navigation Links ---
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // --- Player Card Click Event ---
+            const playerCards = document.querySelectorAll('.player-card');
+            
+            playerCards.forEach(card => {
+                // 添加点击事件
+                card.addEventListener('click', function() {
+                    const playerName = this.querySelector('.player-name').textContent;
+                    const playerNumber = this.querySelector('.player-number').textContent;
+                    const playerImage = this.querySelector('.player-image').src;
+                    
+                    // 获取球员详细信息
+                    const playerDetails = getPlayerDetails(playerName);
+                    
+                    // 创建并显示模态框
+                    showPlayerModal(playerName, playerNumber, playerImage, playerDetails);
+                });
+            });
+            
+            // --- 创建球员详情模态框 ---
+            function showPlayerModal(name, number, image, details) {
+                // 检查是否已存在模态框，如果有则移除
+                const existingModal = document.querySelector('.player-modal');
+                if (existingModal) {
+                    existingModal.remove();
+                }
+                
+                // 创建模态框元素
+                const modal = document.createElement('div');
+                modal.className = 'player-modal';
+                modal.innerHTML = `
+                    <div class="modal-overlay"></div>
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="player-detail-image">
+                                <img src="${image}" alt="${name}">
+                            </div>
+                            <div class="player-detail-info">
+                                <h2>${name}</h2>
+                                <p class="player-detail-number">หมายเลข ${number}</p>
+                                <p class="player-detail-nationality">${details.nationality}</p>
+                                
+                                <div class="player-detail-stats">
+                                    <h3>สถิติฤดูกาล 2023/24</h3>
+                                    <div class="stats-grid">
+                                        <div class="stat-item">
+                                            <div class="stat-value">${details.appearances}</div>
+                                            <div class="stat-label">นัดที่ลงเล่น</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">${details.goals}</div>
+                                            <div class="stat-label">ประตู</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">${details.assists}</div>
+                                            <div class="stat-label">แอสซิสต์</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="player-detail-bio">
+                                    <h3>ข้อมูลส่วนตัว</h3>
+                                    <div class="bio-item">
+                                        <span class="bio-label">วันเกิด:</span>
+                                        <span>${details.birthdate}</span>
+                                    </div>
+                                    <div class="bio-item">
+                                        <span class="bio-label">ส่วนสูง:</span>
+                                        <span>${details.height}</span>
+                                    </div>
+                                    <div class="bio-item">
+                                        <span class="bio-label">ตำแหน่ง:</span>
+                                        <span>${details.position}</span>
+                                    </div>
+                                    <div class="bio-item">
+                                        <span class="bio-label">สังกัดก่อนหน้า:</span>
+                                        <span>${details.previousClub}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 将模态框添加到页面
+                document.body.appendChild(modal);
+                
+                // 添加关闭事件
+                const closeBtn = modal.querySelector('.close-modal');
+                const overlay = modal.querySelector('.modal-overlay');
+                
+                function closeModal() {
+                    modal.classList.add('closing');
+                    setTimeout(() => {
+                        modal.remove();
+                    }, 300);
+                }
+                
+                closeBtn.addEventListener('click', closeModal);
+                overlay.addEventListener('click', closeModal);
+                
+                // 显示模态框
+                setTimeout(() => {
+                    modal.classList.add('show');
+                }, 10);
+            }
+            
+            // --- 获取球员详细信息 ---
+            function getPlayerDetails(playerName) {
+                // 这里是球员详细信息的数据库
+                const playersData = {
+                    'อองเดร โอนานา': {
+                        appearances: '42',
+                        goals: '1',
+                        assists: '0',
+                        birthdate: '2 เมษายน 1996',
+                        height: '190 ซม.',
+                        position: 'ผู้รักษาประตู',
+                        previousClub: 'อินเตอร์ มิลาน',
+                        nationality: '🇨🇲 แคเมอรูน'
+                    },
+                    'อัลทัย บายินดีร์': {
+                        appearances: '5',
+                        goals: '0',
+                        assists: '0',
+                        birthdate: '14 เมษายน 1998',
+                        height: '198 ซม.',
+                        position: 'ผู้รักษาประตู',
+                        previousClub: 'เฟเนร์บาห์เช่',
+                        nationality: '🇹🇷 ตุรกี'
+                    },
+                    'ดิโอโก ดาล็อต': {
+                        appearances: '48',
+                        goals: '3',
+                        assists: '5',
+                        birthdate: '18 มีนาคม 1999',
+                        height: '183 ซม.',
+                        position: 'แบ็กขวา/แบ็กซ้าย',
+                        previousClub: 'ปอร์โต้',
+                        nationality: '🇵🇹 โปรตุเกส'
+                    },
+                    'แอรอน วัน-บิซากา': {
+                        appearances: '29',
+                        goals: '1',
+                        assists: '2',
+                        birthdate: '26 พฤศจิกายน 1997',
+                        height: '183 ซม.',
+                        position: 'แบ็กขวา',
+                        previousClub: 'คริสตัล พาเลซ',
+                        nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 อังกฤษ'
+                    },
+                    'วิกเตอร์ ลินเดอเลิฟ': {
+                        appearances: '30',
+                        goals: '1',
+                        assists: '0',
+                        birthdate: '17 กรกฎาคม 1994',
+                        height: '187 ซม.',
+                        position: 'เซ็นเตอร์แบ็ก',
+                        previousClub: 'ไบฟีกา',
+                        nationality: '🇸🇪 สวีเดน'
+                    },
+                    'แฮร์รี แม็กไกวร์': {
+                        appearances: '31',
+                        goals: '2',
+                        assists: '1',
+                        birthdate: '5 มีนาคม 1993',
+                        height: '194 ซม.',
+                        position: 'เซ็นเตอร์แบ็ก',
+                        previousClub: 'เลสเตอร์ ซิตี้',
+                        nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 อังกฤษ'
+                    },
+                    'ลิสันโด มาร์ติเนซ': {
+                        appearances: '25',
+                        goals: '1',
+                        assists: '0',
+                        birthdate: '18 มกราคม 1998',
+                        height: '175 ซม.',
+                        position: 'เซ็นเตอร์แบ็ก/กองกลาง',
+                        previousClub: 'อายักซ์',
+                        nationality: '🇦🇷 อาร์เจนตินา'
+                    },
+                    'ราฟาแอล วาราน': {
+                        appearances: '28',
+                        goals: '2',
+                        assists: '1',
+                        birthdate: '25 เมษายน 1993',
+                        height: '191 ซม.',
+                        position: 'เซ็นเตอร์แบ็ก',
+                        previousClub: 'เรอัล มาดริด',
+                        nationality: '🇫🇷 ฝรั่งเศส'
+                    },
+                    'ลุค ชอว์': {
+                        appearances: '15',
+                        goals: '0',
+                        assists: '3',
+                        birthdate: '12 กรกฎาคม 1995',
+                        height: '185 ซม.',
+                        position: 'แบ็กซ้าย',
+                        previousClub: 'เซาแธมป์ตัน',
+                        nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 อังกฤษ'
+                    },
+                    'กาเซมีโร': {
+                        appearances: '39',
+                        goals: '7',
+                        assists: '5',
+                        birthdate: '23 กุมภาพันธ์ 1992',
+                        height: '185 ซม.',
+                        position: 'กองกลางตัวรับ',
+                        previousClub: 'เรอัล มาดริด',
+                        nationality: '🇧🇷 บราซิล'
+                    },
+                    'โคบี ไมนู': {
+                        appearances: '25',
+                        goals: '2',
+                        assists: '1',
+                        birthdate: '19 เมษายน 2005',
+                        height: '178 ซม.',
+                        position: 'กองกลาง',
+                        previousClub: 'อคาเดมี่ แมนยู',
+                        nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 อังกฤษ'
+                    },
+                    'เมสัน เมานต์': {
+                        appearances: '20',
+                        goals: '1',
+                        assists: '1',
+                        birthdate: '10 มกราคม 1999',
+                        height: '181 ซม.',
+                        position: 'กองกลางตัวรุก',
+                        previousClub: 'เชลซี',
+                        nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 อังกฤษ'
+                    },
+                    'บรูนู แฟร์นันด์ส': {
+                        appearances: '50',
+                        goals: '15',
+                        assists: '12',
+                        birthdate: '8 กันยายน 1994',
+                        height: '179 ซม.',
+                        position: 'กองกลางตัวรุก',
+                        previousClub: 'สปอร์ติง ลิสบอน',
+                        nationality: '🇵🇹 โปรตุเกส'
+                    },
+                    'สก็อตต์ แม็คโทมิเนย์': {
+                        appearances: '35',
+                        goals: '10',
+                        assists: '3',
+                        birthdate: '8 ธันวาคม 1996',
+                        height: '193 ซม.',
+                        position: 'กองกลาง',
+                        previousClub: 'อคาเดมี่ แมนยู',
+                        nationality: '🏴󠁧󠁢󠁳󠁣󠁴󠁿 สกอตแลนด์'
+                    },
+                    'โซฟียัน อัมราบัต': {
+                        appearances: '21',
+                        goals: '0',
+                        assists: '0',
+                        birthdate: '21 สิงหาคม 1996',
+                        height: '185 ซม.',
+                        position: 'กองกลางตัวรับ',
+                        previousClub: 'ฟิออเรนตินา (ยืมตัว)',
+                        nationality: '🇲🇦 โมร็อกโก'
+                    },
+                    'อาเลฆานโด การ์นาโช': {
+                        appearances: '36',
+                        goals: '7',
+                        assists: '4',
+                        birthdate: '1 กรกฎาคม 2004',
+                        height: '180 ซม.',
+                        position: 'ปีกซ้าย/ขวา',
+                        previousClub: 'อคาเดมี่ แมนยู',
+                        nationality: '🇦🇷 อาร์เจนตินา'
+                    },
+                    'มาร์คัส แรชฟอร์ด': {
+                        appearances: '43',
+                        goals: '8',
+                        assists: '5',
+                        birthdate: '31 ตุลาคม 1997',
+                        height: '185 ซม.',
+                        position: 'ปีกซ้าย/กองหน้า',
+                        previousClub: 'อคาเดมี่ แมนยู',
+                        nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 อังกฤษ'
+                    },
+                    'รัสมุส ฮอยลุนด์': {
+                        appearances: '37',
+                        goals: '14',
+                        assists: '2',
+                        birthdate: '4 กุมภาพันธ์ 2003',
+                        height: '191 ซม.',
+                        position: 'กองหน้าตัวเป้า',
+                        previousClub: 'อาตาลันตา',
+                        nationality: '🇩🇰 เดนมาร์ก'
+                    },
+                    'อันโตนี': {
+                        appearances: '29',
+                        goals: '1',
+                        assists: '1',
+                        birthdate: '24 กุมภาพันธ์ 2000',
+                        height: '174 ซม.',
+                        position: 'ปีกขวา',
+                        previousClub: 'อายักซ์',
+                        nationality: '🇧🇷 บราซิล'
+                    }
+                };
+                
+                // 返回球员详细信息，如果没有找到则返回默认值
+                return playersData[playerName] || {
+                    appearances: '0',
+                    goals: '0',
+                    assists: '0',
+                    birthdate: 'ไม่มีข้อมูล',
+                    height: 'ไม่มีข้อมูล',
+                    position: 'ไม่มีข้อมูล',
+                    previousClub: 'ไม่มีข้อมูล',
+                    nationality: 'ไม่มีข้อมูล'
+                };
+            }
+            
+            // --- Navigation Bar Scroll Effect ---
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.padding = '0.3rem 1rem';
+                    navbar.style.backgroundColor = 'rgba(139, 0, 0, 0.95)';
+                } else {
+                    navbar.style.padding = '0.5rem 1rem';
+                    navbar.style.backgroundColor = 'var(--manu-dark-red)';
+                }
+            });
+            
+            // --- Scroll to Top Button ---
+            const scrollToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.style.display = 'flex';
+                } else {
+                    scrollToTopBtn.style.display = 'none';
+                }
+            });
+            
+            scrollToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // --- Fix Data Loss Issues ---
+            function fixDataLoss() {
+                const navbar = document.querySelector('.navbar');
+                if (navbar) {
+                    navbar.style.position = 'fixed';
+                    navbar.style.top = '0';
+                    navbar.style.left = '0';
+                    navbar.style.width = '100%';
+                    navbar.style.zIndex = '1000';
+                }
+                
+                document.body.style.paddingTop = '76px';
+            }
+            
+            fixDataLoss();
+            window.addEventListener('resize', fixDataLoss);
+        });
+    </script>
+</body>
+</html>

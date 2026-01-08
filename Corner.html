@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manchester United - หน้าแรก</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- ไฟล์ CSS ของคุณ (ต้องอยู่หลัง Bootstrap CSS เพื่อให้ override ได้) -->
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ส่วนของ Navigation ที่จะแก้ไข -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="Manchester United Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">หน้าแรก</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="history.html">ประวัติ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="players.html">ผู้เล่น</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="honours.html">เกียรติประวัติ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Corner.html">โค้ช</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            /* สีของแมนเชสเตอร์ ยูไนเต็ด */
+            --manu-red: #DA020E;
+            --manu-dark-red: #8B0000;
+            --manu-yellow: #FBE122;
+            --manu-black: #000000;
+            --manu-white: #ffffff;
+            --manu-gray: #F5F5F5;
+            
+            /* ตัวแปรอื่นๆ */
+            --primary-color: var(--manu-red);
+            --secondary-color: var(--manu-yellow);
+            --dark-color: var(--manu-black);
+            --light-color: var(--manu-gray);
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--manu-white);
+            color: var(--dark-color);
+            padding-top: 76px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--manu-dark-red);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--manu-red);
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* --- Header & Navigation --- */
+        .navbar {
+            background-color: var(--manu-dark-red) !important;
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .navbar .container-fluid {
+            padding-left: 2rem;
+            padding-right: 2rem;
+            max-width: 100%;
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover img {
+            transform: scale(1.05);
+        }
+
+        .navbar .nav-link {
+            color: var(--manu-white) !important;
+            font-weight: 600;
+            font-family: var(--font-family);
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .nav-link:hover {
+            background-color: var(--manu-red) !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar .nav-link.active {
+            background-color: var(--manu-red) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--manu-white) !important;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* --- Coach Section --- */
+        .coach-section {
+            padding: 4rem 0;
+            background-color: #f8f9fa;
+        }
+        
+        .coach-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--manu-dark-red);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .coach-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--manu-red);
+        }
+
+        /* --- Coach Card Styles --- */
+        .coach-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .coach-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .coach-image-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .coach-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .coach-card:hover .coach-image {
+            transform: scale(1.05);
+        }
+
+        .coach-role {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--manu-red);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .coach-info {
+            padding: 1.5rem;
+            text-align: center;
+            background: white;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .coach-name {
+            color: var(--manu-dark-red);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .coach-nationality {
+            margin-top: 0.5rem;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* --- Coach Modal Styles --- */
+        .coach-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .coach-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .coach-modal.closing {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: white;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .coach-modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #333;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .close-modal:hover {
+            background-color: #f5f5f5;
+            color: var(--manu-red);
+        }
+
+        .modal-body {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .coach-detail-image {
+            flex: 1 1 300px;
+            padding: 10px;
+        }
+
+        .coach-detail-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .coach-detail-info {
+            flex: 1 1 300px;
+            padding: 10px 20px;
+        }
+
+        .coach-detail-info h2 {
+            color: var(--manu-dark-red);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .coach-detail-role {
+            display: inline-block;
+            background: var(--manu-red);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .coach-detail-nationality {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .coach-detail-stats, .coach-detail-bio {
+            margin-top: 20px;
+        }
+
+        .coach-detail-stats h3, .coach-detail-bio h3 {
+            color: var(--manu-dark-red);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--manu-red);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .bio-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .bio-item:last-child {
+            border-bottom: none;
+        }
+
+        .bio-label {
+            font-weight: 600;
+            color: #666;
+            width: 40%;
+        }
+
+        /* --- Achievements Section --- */
+        .achievements-section {
+            padding: 2rem 0;
+            background-color: white;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .achievement-icon {
+            color: var(--manu-red);
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .achievement-text {
+            flex-grow: 1;
+        }
+
+        .achievement-year {
+            font-weight: 700;
+            color: var(--manu-dark-red);
+        }
+
+        /* --- Scroll to Top Button --- */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--manu-red);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--manu-dark-red);
+            transform: translateY(-5px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--manu-dark-red);
+            color: var(--manu-white);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .navbar .navbar-nav {
+                text-align: center;
+                padding-top: 1rem;
+            }
+            .navbar .nav-item {
+                margin: 0.5rem 0;
+            }
+            
+            .navbar .container-fluid {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            section { padding: 2rem 0; }
+            
+            .modal-content {
+                width: 95%;
+                max-height: 95vh;
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            
+            .bio-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .bio-label {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Coach Section -->
+    <section class="coach-section">
+        <div class="container">
+            <h2 class="coach-title">หัวหน้าผู้ฝึกสอน</h2>
+            <div class="row justify-content-center">
+                <!-- Erik ten Hag -->
+                <div class="col-lg-8 col-md-10 mb-4">
+                    <div class="coach-card">
+                        <div class="coach-role">HEAD COACH</div>
+                        <div class="coach-image-container">
+                            <img src="tenhag.jpg" alt="Erik ten Hag" class="coach-image">
+                        </div>
+                        <div class="coach-info">
+                            <h3 class="coach-name">เอริก เทน ฮาก</h3>
+                            <p class="coach-nationality">เนเธอร์แลนด์</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements-section">
+        <div class="container">
+            <h2 class="coach-title">เกียรติประวัติการคุมทีม</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="achievement-item">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="achievement-text">
+                            <span class="achievement-year">2023:</span> คาราบาว คัพ กับ แมนเชสเตอร์ ยูไนเต็ด
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="achievement-text">
+                            <span class="achievement-year">2022:</span> KNVB คัพ กับ อายักซ์
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="achievement-text">
+                            <span class="achievement-year">2021:</span> ดัตช์ คัพ และ เอเรอดีวีซี กับ อายักซ์
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="achievement-text">
+                            <span class="achievement-year">2019:</span> เอเรอดีวีซี และ KNVB คัพ กับ อายักซ์
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="achievement-text">
+                            <span class="achievement-year">2018:</span> เอเรอดีวีซี กับ อายักซ์
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Manchester United Fan Page. All rights reserved.</p>
+            <p>This is an unofficial fan site.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Smooth Scrolling for Navigation Links ---
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // --- Coach Card Click Event ---
+            const coachCard = document.querySelector('.coach-card');
+            
+            if (coachCard) {
+                coachCard.addEventListener('click', function() {
+                    const coachName = this.querySelector('.coach-name').textContent;
+                    const coachRole = this.querySelector('.coach-role').textContent;
+                    const coachImage = this.querySelector('.coach-image').src;
+                    const coachNationality = this.querySelector('.coach-nationality').textContent;
+                    
+                    // 获取教练详细信息
+                    const coachDetails = getCoachDetails(coachName);
+                    
+                    // 创建并显示模态框
+                    showCoachModal(coachName, coachRole, coachImage, coachNationality, coachDetails);
+                });
+            }
+            
+            // --- 创建教练详情模态框 ---
+            function showCoachModal(name, role, image, nationality, details) {
+                // 检查是否已存在模态框，如果有则移除
+                const existingModal = document.querySelector('.coach-modal');
+                if (existingModal) {
+                    existingModal.remove();
+                }
+                
+                // 创建模态框元素
+                const modal = document.createElement('div');
+                modal.className = 'coach-modal';
+                modal.innerHTML = `
+                    <div class="modal-overlay"></div>
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="coach-detail-image">
+                                <img src="${image}" alt="${name}">
+                            </div>
+                            <div class="coach-detail-info">
+                                <h2>${name}</h2>
+                                <p class="coach-detail-role">${role}</p>
+                                <p class="coach-detail-nationality">${nationality}</p>
+                                
+                                <div class="coach-detail-stats">
+                                    <h3>สถิติการคุมทีมแมนเชสเตอร์ ยูไนเต็ด</h3>
+                                    <div class="stats-grid">
+                                        <div class="stat-item">
+                                            <div class="stat-value">${details.matches}</div>
+                                            <div class="stat-label">นัดที่คุมทีม</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">${details.wins}</div>
+                                            <div class="stat-label">ชนะ</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">${details.winRate}</div>
+                                            <div class="stat-label">อัตราชนะ</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="coach-detail-bio">
+                                    <h3>ข้อมูลส่วนตัว</h3>
+                                    <div class="bio-item">
+                                        <span class="bio-label">วันเกิด:</span>
+                                        <span>${details.birthdate}</span>
+                                    </div>
+                                    <div class="bio-item">
+                                        <span class="bio-label">ส่วนสูง:</span>
+                                        <span>${details.height}</span>
+                                    </div>
+                                    <div class="bio-item">
+                                        <span class="bio-label">แต่งงาน:</span>
+                                        <span>${details.maritalStatus}</span>
+                                    </div>
+                                    <div class="bio-item">
+                                        <span class="bio-label">สังกัดก่อนหน้า:</span>
+                                        <span>${details.previousClub}</span>
+                                    </div>
+                                    <div class="bio-item">
+                                        <span class="bio-label">วันที่เริ่มคุมทีม:</span>
+                                        <span>${details.appointmentDate}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 将模态框添加到页面
+                document.body.appendChild(modal);
+                
+                // 添加关闭事件
+                const closeBtn = modal.querySelector('.close-modal');
+                const overlay = modal.querySelector('.modal-overlay');
+                
+                function closeModal() {
+                    modal.classList.add('closing');
+                    setTimeout(() => {
+                        modal.remove();
+                    }, 300);
+                }
+                
+                closeBtn.addEventListener('click', closeModal);
+                overlay.addEventListener('click', closeModal);
+                
+                // 显示模态框
+                setTimeout(() => {
+                    modal.classList.add('show');
+                }, 10);
+            }
+            
+            // --- 获取教练详细信息 ---
+            function getCoachDetails(coachName) {
+                // 这里是教练详细信息的数据库
+                const coachData = {
+                    'เอริก เทน ฮาก': {
+                        matches: '84',
+                        wins: '50',
+                        winRate: '59.5%',
+                        birthdate: '2 กุมภาพันธ์ 1970',
+                        height: '182 ซม.',
+                        maritalStatus: 'แต่งงานแล้ว (Bianca ten Hag)',
+                        position: 'หัวหน้าผู้ฝึกสอน',
+                        previousClub: 'อายักซ์',
+                        appointmentDate: '23 พฤษภาคม 2022',
+                        nationality: '🇳🇱 เนเธอร์แลนด์'
+                    }
+                };
+                
+                // 返回教练详细信息，如果没有找到则返回默认值
+                return coachData[coachName] || {
+                    matches: '0',
+                    wins: '0',
+                    winRate: '0%',
+                    birthdate: 'ไม่มีข้อมูล',
+                    height: 'ไม่มีข้อมูล',
+                    maritalStatus: 'ไม่มีข้อมูล',
+                    position: 'ไม่มีข้อมูล',
+                    previousClub: 'ไม่มีข้อมูล',
+                    appointmentDate: 'ไม่มีข้อมูล',
+                    nationality: 'ไม่มีข้อมูล'
+                };
+            }
+            
+            // --- Navigation Bar Scroll Effect ---
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.padding = '0.3rem 1rem';
+                    navbar.style.backgroundColor = 'rgba(139, 0, 0, 0.95)';
+                } else {
+                    navbar.style.padding = '0.5rem 1rem';
+                    navbar.style.backgroundColor = 'var(--manu-dark-red)';
+                }
+            });
+            
+            // --- Scroll to Top Button ---
+            const scrollToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.style.display = 'flex';
+                } else {
+                    scrollToTopBtn.style.display = 'none';
+                }
+            });
+            
+            scrollToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // --- Fix Data Loss Issues ---
+            function fixDataLoss() {
+                const navbar = document.querySelector('.navbar');
+                if (navbar) {
+                    navbar.style.position = 'fixed';
+                    navbar.style.top = '0';
+                    navbar.style.left = '0';
+                    navbar.style.width = '100%';
+                    navbar.style.zIndex = '1000';
+                }
+                
+                document.body.style.paddingTop = '76px';
+            }
+            
+            fixDataLoss();
+            window.addEventListener('resize', fixDataLoss);
+        });
+    </script>
+</body>
+</html>
